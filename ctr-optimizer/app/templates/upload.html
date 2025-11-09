@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <h2>📤 Upload Your CSV File</h2>
+        <p class="text-muted">Export data from Google Search Console and upload here</p>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <div class="mb-3">
+                        <label for="csvFile" class="form-label">Select CSV File</label>
+                        
+                        <!-- File Upload Area with Drag & Drop -->
+                        <div class="file-upload-area" id="uploadArea">
+                            <div style="padding: 2rem; text-align: center;">
+                                <p style="margin: 0; margin-bottom: 0.5rem;">
+                                    <strong>📁 Click to select or drag & drop</strong>
+                                </p>
+                                <small style="color: #999; display: block;">CSV format only (max 16MB)</small>
+                            </div>
+                        </div>
+                        
+                        <!-- Hidden File Input -->
+                        <input type="file" id="csvFile" name="file" accept=".csv" required style="display: none;">
+                        
+                        <!-- Selected File Display -->
+                        <div id="fileSelected" style="display: none; margin-top: 1rem;">
+                            <div class="alert alert-success">
+                                <strong>✅ File selected:</strong> <span id="fileName"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info small">
+                        <strong>📋 Required Columns:</strong>
+                        <ul class="mb-0 mt-2">
+                            <li>Page URL (or "page", "url", "page_url")</li>
+                            <li>Clicks (or "user clicks", "click count")</li>
+                            <li>Impressions (or "total impressions")</li>
+                            <li>CTR (or "click through rate", "ctr %")</li>
+                            <li>Position (or "avg position", "average position")</li>
+                        </ul>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100" id="submitBtn" disabled>
+                        ⬆️ Upload & Analyze
+                    </button>
+                </form>
+                
+                <hr>
+                
+                <p class="small text-muted mb-0">
+                    <strong>🔒 Privacy:</strong> Your data is processed locally and not stored permanently.
+                </p>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <a href="{{ url_for('main.home') }}" class="btn btn-outline-secondary">
+                ← Back to Home
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('csvFile');
+    const fileSelected = document.getElementById('fileSelected');
+    const fileName = document.getElementById('fileName');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // Click to upload
+    uploadArea.addEventListener('click', function() {
+        fileInput.click();
+    });
+
+    // Handle file selection
+    fileInput.addEventListener('change', function(e) {
+        if (this.files.length > 0) {
+            const file = this.files[0];
+            fileName.textContent = file.name;
+            fileSelected.style.display = 'block';
+            submitBtn.disabled = false;
+            console.log('File selected:', file.name);
+        }
+    });
+
+    // Drag over
+    uploadArea.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadArea.style.backgroundColor = 'rgba(0, 123, 255, 0.2)';
+        uploadArea.style.borderColor = '#0056b3';
+    });
+
+    // Drag leave
+    uploadArea.addEventListener('dragleave', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadArea.style.backgroundColor = 'rgba(0, 123, 255, 0.05)';
+        uploadArea.style.borderColor = '#007bff';
+    });
+
+    // Drop
+    uploadArea.addEventListener('drop', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        uploadArea.style.backgroundColor = 'rgba(0, 123, 255, 0.05)';
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            fileInput.files = files;
+            
+            // Trigger change event
+            const event = new Event('change', { bubbles: true });
+            fileInput.dispatchEvent(event);
+        }
+    });
+
+    // Prevent default drag behavior on document
+    document.addEventListener('dragover', function(e) {
+        e.preventDefault();
+    });
+
+    document.addEventListener('drop', function(e) {
+        e.preventDefault();
+    });
+});
+</script>
+{% endblock %}

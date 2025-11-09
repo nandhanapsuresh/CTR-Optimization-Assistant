@@ -1,0 +1,7 @@
+Collecting scipy
+  Downloading scipy-1.16.3-cp314-cp314-win_amd64.whl.metadata (60 kB)
+Requirement already satisfied: numpy<2.6,>=1.25.2 in d:\lead- mca\python_project\ctr-optimizer\.venv\lib\site-packages (from scipy) (2.3.4)
+Downloading scipy-1.16.3-cp314-cp314-win_amd64.whl (39.4 MB)
+   ---------------------------------------- 39.4/39.4 MB 12.2 MB/s  0:00:03
+Installing collected packages: scipy
+Successfully installed scipy-1.16.3

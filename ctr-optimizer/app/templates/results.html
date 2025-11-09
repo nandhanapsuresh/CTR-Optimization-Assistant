@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-12">
+        <h2>📊 Scientific CTR Analysis Report</h2>
+        <p><strong>Analysis Date:</strong> {{ analysis_timestamp }}</p>
+        <p><strong>Data Upload Date:</strong> {{ upload_timestamp }}</p>
+        <p><strong>Total Pages Analyzed:</strong> {{ total_pages }} | <strong>Critical Issues Found:</strong> {{ recommendations|length }}</p>
+        <hr>
+    </div>
+</div>
+
+{% if recommendations %}
+    {% for rec in recommendations %}
+    <div class="card mb-4" style="border-left: 5px solid #dc3545;">
+        <div class="card-header" style="background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);">
+            <div class="row">
+                <div class="col-md-10">
+                    <h5 class="mb-0" style="color: white;">{{ rec.page }}</h5>
+                    <small style="color: #ddd;">Impact Score: <strong>{{ rec.impact_score }}/100</strong> | Priority: <strong>{{ rec.priority_level }}</strong></small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body">
+            <!-- Core Metrics -->
+            <div class="alert alert-light border">
+                <h6><strong>📈 Performance Metrics</strong></h6>
+                <div class="row">
+                    <div class="col-md-2"><small><strong>Current CTR:</strong></small><br>{{ rec.ctr_percentage }}</div>
+                    <div class="col-md-2"><small><strong>Expected CTR:</strong></small><br>{{ rec.expected_ctr_percentage }}</div>
+                    <div class="col-md-2"><small><strong>Benchmark CTR:</strong></small><br>{{ rec.benchmark_ctr_percentage }}</div>
+                    <div class="col-md-2"><small><strong>Position:</strong></small><br>{{ rec.position }}</div>
+                    <div class="col-md-2"><small><strong>Impressions:</strong></small><br>{{ rec.impressions }}</div>
+                    <div class="col-md-2"><small><strong>Clicks:</strong></small><br>{{ rec.clicks }}</div>
+                </div>
+            </div>
+
+            <!-- Statistical Significance -->
+            <div class="alert alert-warning">
+                <h6><strong>📊 Statistical Analysis</strong></h6>
+                <ul class="mb-0">
+                    <li><strong>Z-Score:</strong> {{ rec.statistical_z_score }} (measures deviation from expected)</li>
+                    <li><strong>P-Value:</strong> {{ rec.statistical_p_value }} (probability of randomness)</li>
+                    <li><strong>Confidence Level:</strong> {{ rec.confidence_level }} (statistical reliability)</li>
+                    <li><strong>Statistically Significant:</strong> 
+                        {% if rec.statistically_significant %}
+                            ✅ YES - Underperformance is REAL, not due to chance
+                        {% else %}
+                            ⚠️ MARGINAL - Requires more data for confirmation
+                        {% endif %}
+                    </li>
+                    <li><strong>CTR Gap:</strong> {{ rec.ctr_gap_percentage }} (percentage below expected)</li>
+                </ul>
+            </div>
+
+            <!-- Impact & ROI Analysis -->
+            <div class="alert alert-info">
+                <h6><strong>💰 Impact & ROI Analysis</strong></h6>
+                <ul class="mb-0">
+                    <li><strong>Missing Clicks/Month:</strong> {{ rec.potential_clicks_monthly }} clicks</li>
+                    <li><strong>Revenue Loss/Month:</strong> {{ rec.potential_revenue_monthly }} (at $0.50 per click)</li>
+                    <li><strong>ROI Potential:</strong> {{ rec.roi_potential }} improvement opportunity</li>
+                    <li>
+                        <strong>Cumulative Annual Loss:</strong>
+                        {% set monthly_str = rec.potential_revenue_monthly.replace('$', '').replace(',', '') %}
+                        ${{ "%.2f" | format(monthly_str | float * 12) }}
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Root Cause Analysis -->
+            {% if rec.underperformance_reasons %}
+            <div class="alert alert-danger">
+                <h6><strong>🔍 Root Cause Analysis</strong></h6>
+                <ul class="mb-0">
+                    {% for reason in rec.underperformance_reasons %}
+                    <li><strong>{{ reason }}</strong></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Scientific Explanations -->
+            {% if rec.scientific_explanations %}
+            <div class="alert alert-secondary">
+                <h6><strong>📚 Research-Backed Explanations</strong></h6>
+                <ul class="mb-0">
+                    {% for explanation in rec.scientific_explanations %}
+                    <li><em>{{ explanation }}</em></li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Expected Improvements from Interventions -->
+            <div class="alert alert-success">
+                <h6><strong>📊 Expected Improvement Range</strong></h6>
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Intervention</th>
+                            <th>Expected CTR Gain</th>
+                            <th>Confidence Level</th>
+                            <th>Success Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for solution in rec.evidence_based_solutions %}
+                        <tr>
+                            <td><strong>{{ solution.intervention }}</strong></td>
+                            <td>{{ solution.expected_gain }}</td>
+                            <td>{{ solution.confidence }}</td>
+                            <td>{{ solution.success_rate }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <hr class="my-2">
+                <p class="mb-0"><strong>Combined Expected Improvement:</strong> {{ rec.expected_improvement_range }} ({{ rec.expected_improvement_percentage }} median, {{ rec.interventions.confidence_interval }})</p>
+            </div>
+
+            <!-- Evidence-Based Solutions -->
+            <div class="alert alert-primary">
+                <h6><strong>🎯 Evidence-Based Action Plan</strong></h6>
+                {% for solution in rec.evidence_based_solutions %}
+                <div style="margin-bottom: 1.5rem;">
+                    <p><strong>{{ solution.intervention }}</strong></p>
+                    <ul style="margin-bottom: 0.5rem;">
+                        <li><strong>Methodology:</strong> {{ solution.methodology }}</li>
+                        <li><strong>Expected Gain:</strong> {{ solution.expected_gain }}</li>
+                        <li><strong>Confidence:</strong> {{ solution.confidence }}</li>
+                    </ul>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Action Sequence with Timeline -->
+            <div class="alert alert-info">
+                <h6><strong>📋 Implementation Sequence</strong></h6>
+                {% for action in rec.action_sequence %}
+                <div style="margin-bottom: 1rem; padding: 1rem; background: #f8f9fa; border-left: 3px solid #17a2b8; border-radius: 4px;">
+                    <p class="mb-1"><strong>Step {{ action.step }}: {{ action.action }}</strong></p>
+                    <p class="mb-1"><small>⏱️ <strong>Duration:</strong> {{ action.duration }}</small></p>
+                    <p class="mb-1"><small>📊 <strong>Measurement:</strong> {{ action.measurement }}</small></p>
+                    <p class="mb-0"><small>🔧 <strong>Methodology:</strong> {{ action.methodology }}</small></p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+<div class="alert alert-info">
+    <strong>ℹ️ No statistically significant underperformers found!</strong> Your pages are performing at or above benchmarks.
+</div>
+{% endif %}
+
+<div class="row mt-5">
+    <div class="col-md-12 text-center">
+        <a href="{{ url_for('main.home') }}" class="btn btn-primary btn-lg">
+            📁 Analyze Another Dataset
+        </a>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="alert alert-light border">
+            <small>
+                <strong>📌 Methodology Notes:</strong> This analysis uses linear regression combined with industry benchmarks (Google, HubSpot, SEMrush data), statistical significance testing (Z-scores, p-values at 95% CI), and research-backed intervention gains. All recommendations include expected improvement ranges with confidence intervals.
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}

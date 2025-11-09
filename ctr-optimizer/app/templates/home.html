@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+    <div class="row w-100">
+        <div class="col-md-8 mx-auto text-center">
+            <h1>🎯 Boost Your SEO Click-Through Rates</h1>
+            <p class="lead">Upload your Google Search Console data and get AI-powered recommendations to improve CTR on your underperforming pages.</p>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>📊 Analyze</h5>
+                            <p class="small text-muted">Upload CSV data</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>🤖 Identify</h5>
+                            <p class="small text-muted">Find underperformers</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5>✨ Optimize</h5>
+                            <p class="small text-muted">Get AI suggestions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8 mx-auto">
+        <div class="card">
+            <div class="card-header">
+                <h5>📄 Get Started</h5>
+            </div>
+            <div class="card-body text-center">
+                <p class="mb-3">
+                    <strong>How to prepare your CSV:</strong>
+                </p>
+                <p class="small text-muted mb-3">
+                    Export data from Google Search Console with these columns:
+                    <br><strong>Page URL, Clicks, Impressions, CTR, Average Position</strong>
+                </p>
+                
+                <a href="{{ url_for('main.upload') }}" class="btn btn-primary btn-lg">
+                    📁 Upload CSV File
+                </a>
+                
+                <hr>
+                
+                <p class="small text-muted mb-0">
+                    <strong>📋 How to export from GSC:</strong><br>
+                    GSC → Performance → Pages → Select All → Export to CSV
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="row mt-5 mb-5">
+    <div class="col-md-12">
+        <div class="alert alert-info">
+            <strong>ℹ️ Example CSV Format:</strong>
+            <pre style="background: #f5f5f5; padding: 10px; border-radius: 5px; margin-top: 10px;">
+Page,Clicks,Impressions,CTR,Position
+https://example.com/article-1,50,1000,0.05,5.2
+https://example.com/article-2,20,800,0.025,8.5
+https://example.com/article-3,10,2000,0.005,12.3</pre>
+        </div>
+    </div>
+</div>
+{% endblock %}
